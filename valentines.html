@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine’s Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  min-height:100%;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  overflow-y:auto;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,.08), transparent 45%),
+    radial-gradient(circle at 70% 10%, rgba(180,0,40,.25), transparent 50%),
+    linear-gradient(135deg,#120008,#24000f,#3b0016);
+  background-size:200% 200%;
+  animation:bgMove 22s ease infinite;
+  color:#f3c7d4;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  top:18px;
+  left:18px;
+  background:rgba(255,255,255,.12);
+  border:none;
+  border-radius:50%;
+  width:44px;
+  height:44px;
+  font-size:22px;
+  cursor:pointer;
+  color:#ffd6e0;
+  backdrop-filter:blur(6px);
+  z-index:10;
+}
+
+/* HEART RAIN */
+.heart{
+  position:fixed;
+  bottom:-40px;
+  animation:float 8s linear infinite;
+  opacity:.35;
+  pointer-events:none;
+}
+@keyframes float{
+  0%{transform:translateY(0) scale(1); opacity:0}
+  10%{opacity:.4}
+  100%{transform:translateY(-110vh) scale(1.5); opacity:0}
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:0 auto;
+  padding:60px 20px 90px;
+  text-align:center;
+}
+
+/* TITLE + NAME (SAME STYLE) */
+.title,
+.name{
+  font-family:'Great Vibes',cursive;
+  color:#ff3b7c;
+  font-weight:700;
+  text-shadow:
+    0 0 14px rgba(255,60,120,.7),
+    0 0 30px rgba(255,20,90,.5);
+}
+
+/* TITLE */
+.title{
+  font-size:62px;
+  margin-bottom:40px;
+}
+
+/* LINES */
+.line{
+  font-size:20px;
+  line-height:1.9;
+  margin:18px 0;
+  opacity:0;
+  animation:fadeIn 1.4s forwards;
+}
+@keyframes fadeIn{to{opacity:1}}
+
+/* HEARTBEAT */
+.heartbeat{
+  font-size:90px;
+  margin:35px 0 15px;
+  animation:beat 1.4s infinite;
+}
+@keyframes beat{
+  0%{transform:scale(1)}
+  20%{transform:scale(1.25)}
+  40%{transform:scale(1)}
+  60%{transform:scale(1.25)}
+  100%{transform:scale(1)}
+}
+
+/* NAME */
+.name-wrap{
+  margin-top:10px;
+  opacity:0;
+  animation:fadeIn 2s forwards;
+  animation-delay:7s;
+}
+.name{
+  font-size:80px;
+}
+
+/* QUESTION */
+.question{
+  display:none;
+  margin-top:60px;
+}
+.q-text{
+  font-size:22px;
+  margin-bottom:25px;
+  color:#ffd6e0;
+}
+.btns{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+button{
+  padding:14px 45px;
+  border-radius:40px;
+  border:none;
+  font-size:18px;
+  cursor:pointer;
+}
+.yes{
+  background:linear-gradient(135deg,#ff2f92,#b5173a);
+  color:white;
+}
+.alt{
+  background:transparent;
+  color:#ffd6e0;
+  border:1px solid #ffd6e0;
+}
+</style>
+</head>
+
+<body>
+
+<button class="back-btn" onclick="goBack()">←</button>
+
+<audio id="bgMusic" loop>
+  <source src="valentine.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <div class="title">Happy Valentine’s Day ❤️</div>
+
+  <div class="line" style="animation-delay:1s">
+    Is poori journey me agar kuch sabse khoobsurat chij hai…
+  </div>
+  <div class="line" style="animation-delay:2.5s">
+    toh wo har din tumhara saath hai 🤍
+  </div>
+  <div class="line" style="animation-delay:4s">
+    Har ladai, har problem, har jhagre aur har pareshani ke baad hum sath hai …
+  </div>
+  <div class="line" style="animation-delay:5.5s">
+    to sirf tumhari wajah se ❤️
+  </div>
+  <div class="line" style="animation-delay:5.5s">
+    Humara rista tmari wajah se special bana hai ❤️
+  </div>
+
+  <div class="name-wrap">
+    <div class="heartbeat">💓</div>
+    <div class="name">I Love You Sakshi ❤️</div>
+  </div>
+
+  <div id="question" class="question">
+    <div class="q-text">Ek last sawal…</div>
+    <div class="btns">
+      <button class="yes" onclick="goNext()">Always ❤️</button>
+      <button class="alt" onclick="goNext()">Forever 😌</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* MUSIC AUTO + TAP TOGGLE */
+const music=document.getElementById("bgMusic");
+let playing=false;
+
+window.addEventListener("load",()=>{
+  music.volume=0.8;
+  music.play().then(()=>playing=true).catch(()=>{});
+});
+
+document.addEventListener("click",(e)=>{
+  if(e.target.tagName==="BUTTON") return;
+  if(playing){ music.pause(); }
+  else{ music.play(); }
+  playing=!playing;
+});
+
+/* HEART RAIN */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(16+Math.random()*22)+"px";
+  h.style.animationDuration=(7+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),11000);
+},500);
+
+/* SHOW QUESTION */
+setTimeout(()=>{
+  document.getElementById("question").style.display="block";
+},9000);
+
+/* NAVIGATION */
+function goNext(){
+  window.location.href="love-calculator.html";
+}
+function goBack(){
+  window.location.href="kiss.html";
+}
+</script>
+
+</body>
+</html>

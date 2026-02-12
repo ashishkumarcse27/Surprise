@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose Day 🌹</title>
+
+<!-- Better romantic readable fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+/* BACKGROUND */
+body{
+  background:linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b);
+  font-family:'Playfair Display', serif;
+  color:#2b0a14; /* 🔥 dark romantic color */
+}
+
+/* BACK BUTTON */
+.back{
+  position:fixed;
+  top:18px;
+  left:18px;
+  z-index:1000;
+  background:rgba(255,255,255,0.75);
+  border-radius:50%;
+  padding:10px 14px;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+
+/* CENTER */
+.main{
+  position:relative;
+  z-index:5;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:30px;
+}
+
+/* LETTER */
+.letter{
+  max-width:800px;
+  width:100%;
+  text-align:center;
+}
+
+/* TITLE */
+.title{
+  font-family:'Great Vibes', cursive;
+  font-size:62px;
+  margin-bottom:25px;
+  color:#4a0f1f;
+}
+
+/* TEXT */
+.text{
+  font-size:21px;
+  line-height:2;
+  white-space:pre-line;
+  min-height:260px;
+}
+
+/* NEXT BUTTON */
+.next-btn{
+  margin:35px auto 0;
+  display:none;
+  padding:14px 50px;
+  border-radius:40px;
+  border:none;
+  font-size:20px;
+  background:#aaa;
+  color:#eee;
+  opacity:.5;
+  cursor:not-allowed;
+  font-family:'Playfair Display', serif;
+}
+.next-btn.active{
+  display:block;
+  opacity:1;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff2f92,#b5173a);
+  box-shadow:0 0 25px rgba(255,50,120,.9);
+  color:white;
+}
+
+/* HEART + ROSE RAIN */
+.fall{
+  position:fixed;
+  top:-40px;
+  z-index:2;
+  pointer-events:none;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(120vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACK -->
+<div class="back" onclick="goBack()">⬅️</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="roseday.mp3" type="audio/mpeg">
+</audio>
+
+<div class="main">
+  <div class="letter">
+    <div class="title">Rose Day 🌹</div>
+    <div id="typeText" class="text"></div>
+    <button id="nextBtn" class="next-btn" onclick="goNext()">Meri Gulabo ❤️</button>
+  </div>
+</div>
+
+<script>
+/* MUSIC TOGGLE (NO HINT) */
+const music = document.getElementById("bgMusic");
+let isPlaying = false;
+
+// try autoplay
+music.volume = 0.4;
+music.play().then(()=>{ isPlaying=true; }).catch(()=>{});
+
+// tap anywhere → toggle
+document.addEventListener("click",()=>{
+  if(isPlaying){
+    music.pause();
+    isPlaying=false;
+  }else{
+    music.play();
+    isPlaying=true;
+  }
+});
+
+/* TYPEWRITER */
+const msg = `Is rose ki tarah hi,
+tumhari ek Jhalak
+mere din ko khushbu se bhar deti hai.
+
+Ye phool sirf phool nahi,
+ye wo ehsaas hai
+jo bina kahe bhi samajh aa jata hai.
+
+Happy Rose Day ❤️🌹`;
+
+let i = 0;
+const speed = 45;
+const textBox = document.getElementById("typeText");
+const nextBtn = document.getElementById("nextBtn");
+
+function typeWriter(){
+  if(i < msg.length){
+    textBox.innerHTML += msg.charAt(i++);
+    setTimeout(typeWriter, speed);
+  }else{
+    nextBtn.classList.add("active");
+    nextBtn.style.display = "block";
+  }
+}
+typeWriter();
+
+/* HEART + ROSE RAIN */
+setInterval(()=>{
+  const el = document.createElement("div");
+  el.className = "fall";
+  el.innerHTML = Math.random() > 0.5 ? "❤️" : "🌹";
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.fontSize = (22 + Math.random() * 20) + "px";
+  el.style.animationDuration = (7 + Math.random() * 4) + "s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),12000);
+}, 350);
+
+/* NAVIGATION */
+function goNext(){
+  window.location.href = "propose.html";
+}
+function goBack(){
+  history.back();
+}
+</script>
+
+</body>
+</html>

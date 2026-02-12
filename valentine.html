@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meri Duniya me ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+/* BACKGROUND */
+body{
+  background:
+    radial-gradient(1200px 600px at 50% 0%, rgba(255,150,200,.35), transparent 60%),
+    radial-gradient(800px 400px at 80% 20%, rgba(255,255,255,.12), transparent 55%),
+    linear-gradient(180deg,#12061f,#1d0b2e,#2b0f3f);
+  color:#ffe9f3;
+  font-family:'Poppins', sans-serif;
+}
+
+/* BACK BUTTON */
+.back{
+  position:fixed;
+  top:18px;
+  left:18px;
+  z-index:1000;
+  background:rgba(255,255,255,.85);
+  border-radius:50%;
+  padding:10px 14px;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+
+/* CENTER */
+.container{
+  position:relative;
+  z-index:5;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+/* BIG HEART */
+.big-heart{
+  font-size:140px;
+  animation:beat 1.8s infinite;
+  filter:drop-shadow(0 0 30px rgba(255,80,140,.9));
+}
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.18);}
+}
+
+/* TEXT */
+.line{
+  font-family:'Great Vibes', cursive;
+  font-size:50px;
+  margin-top:16px;
+  color:#ffd1e6;
+  opacity:0;
+  animation:fadeUp 2s forwards;
+}
+.line.delay{
+  animation-delay:2s;
+  font-size:42px;
+}
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(25px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* BUTTON */
+button{
+  margin-top:40px;
+  padding:14px 50px;
+  border-radius:50px;
+  border:none;
+  font-size:22px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff2f92,#b5173a);
+  color:white;
+  box-shadow:0 0 35px rgba(255,50,120,.9);
+}
+
+/* HEART RAIN */
+.heart{
+  position:fixed;
+  top:-40px;
+  z-index:2;
+  color:#ff8fc7;
+  pointer-events:none;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  from{transform:translateY(-10vh);}
+  to{transform:translateY(120vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACK -->
+<div class="back" onclick="history.back()">⬅️</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="lo_safar.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <div>
+    <div class="big-heart">❤️</div>
+    <div class="line">Chalo…</div>
+    <div class="line delay">Meri duniya mein ✨</div>
+    <button onclick="goNext()">Chalo ❤️</button>
+  </div>
+</div>
+
+<script>
+/* MUSIC AUTOPLAY + TAP TOGGLE */
+const music = document.getElementById("bgMusic");
+music.volume = 0.45;
+let isPlaying = false;
+
+/* Try autoplay */
+music.play().then(()=>{
+  isPlaying = true;
+}).catch(()=>{});
+
+/* TAP ANYWHERE → PAUSE / PLAY */
+document.addEventListener("click", (e) => {
+  // Back button ya next button pe conflict na ho
+  if(e.target.closest(".back") || e.target.tagName === "BUTTON") return;
+
+  if(isPlaying){
+    music.pause();
+    isPlaying = false;
+  }else{
+    music.play().catch(()=>{});
+    isPlaying = true;
+  }
+});
+
+/* HEART RAIN */
+function createHeart(){
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (18 + Math.random()*18) + "px";
+  h.style.animationDuration = (8 + Math.random()*4) + "s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),13000);
+}
+setInterval(createHeart, 420);
+
+/* NEXT */
+function goNext(){
+  window.location.href = "rose.html";
+}
+</script>
+
+</body>
+</html>

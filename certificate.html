@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Certificate ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd1dc,#ffe4ec,#fff);
+  font-family:'Poppins',sans-serif;
+}
+
+/* BACK BUTTON (TOP) */
+.back-btn{
+  position:fixed;
+  top:18px;
+  left:18px;
+  background:rgba(255,255,255,.35);
+  border:none;
+  border-radius:50%;
+  width:44px;
+  height:44px;
+  font-size:22px;
+  cursor:pointer;
+  color:#b5173a;
+  backdrop-filter:blur(6px);
+  z-index:10;
+}
+
+/* CERTIFICATE */
+.cert{
+  background:white;
+  padding:42px 32px 50px;
+  border-radius:25px;
+  text-align:center;
+  width:90%;
+  max-width:600px;
+  box-shadow:0 20px 50px rgba(0,0,0,.2);
+  border:6px solid #ff8fb1;
+}
+
+.title{
+  font-family:'Great Vibes',cursive;
+  font-size:54px;
+  color:#b5173a;
+}
+
+.names{
+  font-size:30px;
+  font-weight:bold;
+  margin:22px 0;
+}
+
+.score{
+  font-size:50px;
+  color:#b5173a;
+  margin:20px 0;
+}
+
+button{
+  margin:14px 10px 0;
+  padding:14px 42px;
+  border:none;
+  border-radius:40px;
+  font-size:18px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff2f92,#b5173a);
+  color:white;
+}
+
+@media print{
+  button,.back-btn{display:none;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BACK -->
+<button class="back-btn" onclick="goBack()">←</button>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="certificate.mp3" type="audio/mpeg">
+</audio>
+
+<div class="cert" id="certBox">
+  <div class="title">Certificate of True Love ❤️</div>
+  <p>This certifies that</p>
+
+  <div id="certNames" class="names"></div>
+
+  <p>have achieved</p>
+
+  <div id="certScore" class="score"></div>
+
+  <p>Issued on 14 February<br>Valid for Lifetime 😄❤️</p>
+
+  <button onclick="window.print()">Save / Print 🖨️</button>
+  <button onclick="goNext()">Ek last baat ❤️</button>
+</div>
+
+<script>
+/* MUSIC AUTO + TAP TOGGLE */
+const music = document.getElementById("bgMusic");
+const box   = document.getElementById("certBox");
+let playing = false;
+
+window.addEventListener("load",()=>{
+  music.volume = 0.8;
+  music.play().then(()=>playing=true).catch(()=>{});
+});
+
+document.addEventListener("click",(e)=>{
+  if(box.contains(e.target) || e.target.classList.contains("back-btn")) return;
+  playing ? music.pause() : music.play();
+  playing = !playing;
+});
+
+/* CERT DATA */
+const n1 = localStorage.getItem("love_name1");
+const n2 = localStorage.getItem("love_name2");
+const percent = localStorage.getItem("love_percent");
+
+if(!n1 || !n2 || percent < 80){
+  alert("Certificate allowed only for 80%+ ❤️");
+}else{
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  document.getElementById("certNames").innerText =
+    cap(n1) + " ❤️ " + cap(n2);
+  document.getElementById("certScore").innerText =
+    percent + "% TRUE LOVE";
+}
+
+/* NAV */
+function goBack(){
+  window.location.href = "love-calculator.html";
+}
+function goNext(){
+  window.location.href = "final-letter.html";
+}
+</script>
+
+</body>
+</html>

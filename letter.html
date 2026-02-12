@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sakshi ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+}
+
+body{
+  background-image:url("paper-bg.jpg");
+  background-size:110%;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  animation:bgZoom 20s ease-in-out infinite alternate;
+
+  font-family:'Playfair Display', serif;
+  color:#4a0f1f;
+  font-weight:800;
+}
+
+@keyframes bgZoom{
+  from{background-size:110%;}
+  to{background-size:115%;}
+}
+
+.container{
+  max-width:720px;
+  margin:0 auto;
+  padding:70px 20px 90px;
+  text-align:center;
+}
+
+/* TAP SCREEN */
+#tapScreen{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.35);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+  color:#fff;
+  font-size:26px;
+}
+
+/* BACK BUTTON */
+.back{
+  position:fixed;
+  top:16px;
+  left:16px;
+  z-index:1000;
+  background:rgba(255,255,255,0.85);
+  border-radius:50%;
+  padding:10px 14px;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+
+/* LETTER */
+#letter{
+  font-size:26px;
+  line-height:1.6;
+  white-space:pre-line;
+  opacity:0;
+  animation:fadeUp 1.2s ease forwards;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(15px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* HEARTBEAT */
+.heartbeat{
+  animation:beat 1.5s infinite;
+}
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.08);}
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  to{
+    transform:translateY(-120vh);
+    opacity:0;
+  }
+}
+
+/* SIGN */
+#sign{
+  opacity:0;
+  font-size:28px;
+  margin-top:25px;
+  transition:opacity 2s ease;
+}
+
+/* BUTTONS */
+.btn{
+  margin:20px 10px 0;
+  padding:14px 38px;
+  border-radius:30px;
+  border:none;
+  font-size:22px;
+  cursor:pointer;
+  font-family:inherit;
+  font-weight:800;
+  transition:0.3s;
+}
+
+.primary{
+  background:#b5173a;
+  color:#fff;
+}
+.secondary{
+  background:#f1b6c1;
+  color:#4a0f1f;
+}
+.btn:hover{
+  box-shadow:0 0 15px rgba(181,23,58,0.6);
+  transform:translateY(-2px);
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACK -->
+<div class="back" onclick="goBack()">⬅️</div>
+
+<!-- START SCREEN -->
+<div id="tapScreen" onclick="startExperience()">
+  Tap to feel the moment 💗
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <div id="letter"></div>
+
+  <p id="hiddenLine" style="display:none;font-size:26px;margin-top:25px;">
+    Ek baat aur hai…<br>
+    Main tumhe har din choose karta hoon,<br>
+    <span class="heartbeat">bina kisi wajah ke ❤️</span><br><br>
+
+    <b>
+    Main tumse roz pyaar karne ka vaada nahi karta,<br>
+    par har roz tumhe hi chunta hoon. ❤️
+    </b>
+  </p>
+
+  <div id="sign">– Ashish ❤️</div>
+
+  <div id="actions" style="display:none;">
+    <button class="btn secondary" onclick="readAgain()">🔁 Read Again</button>
+    <button class="btn primary" onclick="goNext()">❤️ Aage Chalo</button>
+  </div>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+let musicStarted = false;
+let isPlaying = false;
+
+/* CONTENT */
+const letterDiv=document.getElementById("letter");
+const content=[
+"Dear Sakshi,\n\n",
+"Sach kahun toh…\n",
+"jab se tum meri zindagi mein aayi ho,\n",
+"sab kuch thoda zyada khaas ho gaya hai.\n\n",
+
+"Tumhari hasi 😊\n",
+"tumhara gussa 😄\n",
+"aur tumhari care ❤️\n",
+"har cheez mujhe apni si lagti hai.\n\n",
+
+"Main perfect nahi hoon,\n",
+"par jo bhi hoon,\n",
+"sirf tumhara hoon.\n\n",
+
+"Aur haan…\n",
+"tum sirf meri Jana ho 💕\n\n"
+];
+
+let i=0,j=0;
+function typeText(){
+  if(i>=content.length){
+    document.getElementById("hiddenLine").style.display="block";
+    setTimeout(()=>document.getElementById("sign").style.opacity=1,1000);
+    setTimeout(()=>document.getElementById("actions").style.display="block",2000);
+    spawnHearts();
+    return;
+  }
+  if(j<content[i].length){
+    letterDiv.innerHTML+=content[i][j++];
+    setTimeout(typeText,40);
+  }else{
+    j=0;i++;
+    setTimeout(typeText,200);
+  }
+}
+
+/* START EXPERIENCE */
+function startExperience(){
+  document.getElementById("tapScreen").style.display="none";
+  startMusic();
+  typeText();
+}
+
+/* MUSIC START */
+function startMusic(){
+  if(!musicStarted){
+    music.volume=0.45;
+    music.play().catch(()=>{});
+    musicStarted=true;
+    isPlaying=true;
+  }
+}
+
+/* TAP ANYWHERE → PLAY / PAUSE */
+document.addEventListener("click",(e)=>{
+  if(e.target.id==="tapScreen") return;
+
+  if(!musicStarted){
+    startMusic();
+    return;
+  }
+
+  if(isPlaying){
+    music.pause();
+    isPlaying=false;
+  }else{
+    music.play();
+    isPlaying=true;
+  }
+});
+
+/* BACK */
+function goBack(){
+  history.back();
+}
+
+/* OTHERS */
+function readAgain(){ location.reload(); }
+function goNext(){ window.location.href="valentine.html"; }
+
+function spawnHearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },800);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+}
+
+/* 🌸 SINGLE SOFT BACKGROUND (NO CHANGE ON SCROLL) */
+body{
+  background:#f6e9ec; /* soft blush */
+  color:#3a1f26;
+  font-family:'Libre Baskerville',serif;
+  overflow-x:hidden;
+}
+
+/* BACK */
+.back-btn{
+  position:fixed;
+  top:18px;
+  left:18px;
+  background:rgba(255,255,255,.6);
+  border:none;
+  border-radius:50%;
+  width:44px;
+  height:44px;
+  font-size:22px;
+  cursor:pointer;
+  color:#6b1f2b;
+  backdrop-filter:blur(6px);
+  z-index:10;
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:90px 30px 140px;
+}
+
+/* TITLE */
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:58px;
+  margin-bottom:45px;
+  font-style:italic;
+  color:#6b1f2b;
+}
+
+/* LETTER */
+#letter{
+  font-size:22px;
+  line-height:2.3;
+  white-space:pre-line;
+  font-weight:400;
+  letter-spacing:.2px;
+}
+
+/* BLINK NAME */
+#nameBlink{
+  margin-top:55px;
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  color:#b0304b;
+  animation:blink 1.6s infinite;
+  display:none;
+}
+@keyframes blink{
+  0%,100%{opacity:1}
+  50%{opacity:0.45}
+}
+
+/* BUTTON */
+.button-wrap{
+  margin-top:85px;
+  text-align:center;
+  display:none;
+}
+
+button{
+  padding:16px 90px;
+  border:none;
+  border-radius:50px;
+  font-size:18px;
+  cursor:pointer;
+  background:#6b1f2b;
+  color:white;
+  box-shadow:0 10px 25px rgba(107,31,43,.35);
+}
+
+/* HEART RAIN (VERY SOFT) */
+.heart{
+  position:fixed;
+  top:-20px;
+  font-size:18px;
+  opacity:0.12;
+  animation:fall linear forwards;
+  z-index:0;
+}
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACK -->
+<button class="back-btn" onclick="goBack()">←</button>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="sorry.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Sorry ❤️</h1>
+  <div id="letter"></div>
+  <div id="nameBlink">~ Ashish❤️</div>
+
+  <div class="button-wrap" id="btnWrap">
+    <button onclick="endSite()">Bye ❤️</button>
+  </div>
+</div>
+
+<script>
+/* -------- TEXT (EMOJI ONLY IN I LOVE YOU) -------- */
+const lines = [
+  "Mujhe pata hai…",
+  "aajkal main tumhe",
+  "utna time nahi de paa raha hoon.",
+
+  "",
+  "Kabhi kaam ke chakkar me,",
+  "kabhi thakan ki wajah se,",
+  "aur kabhi bina wajah",
+  "gussa bhi kar deta hoon…",
+
+  "",
+  "Par sach yahi hai —",
+  "mera pyaar kabhi kam nahi hua.",
+
+  "",
+  "Zindagi ke shor me,",
+  "kabhi kabhi",
+  "apne jazbaat sahi se",
+  "dikha nahi paata…",
+
+  "",
+  "Agar kabhi tumhe lage",
+  "main badal gaya hoon,",
+  "toh bas itna yaad rakhna —",
+  "main wahi hoon",
+  "jo tumse beinteha",
+  "pyaar karta hai.",
+
+  "",
+  "Maine tumhe kuch dinon se",
+  "bahot zyada hurt kiya hai.",
+
+  "",
+  "Mera past kharab ho sakta hai,",
+  "par maine tumhe kabhi cheat nahi kiya.",
+
+  "",
+  "Tumhare aane ke baad",
+  "maine apni zindagi",
+  "tumhare naam kar di hai.",
+
+  "",
+  "Mujhe maaf kar dena",
+  "har ek galti ke liye…",
+  "dil se, sach me, sorry.",
+
+  "",
+  "I love you so much ❤️",
+  "I love you more than you know ❤️",
+  "I love you more than you think ❤️"
+];
+
+let lineIndex=0, charIndex=0;
+const speed=70;
+const pause=950;
+const box=document.getElementById("letter");
+
+/* TYPE EFFECT */
+function typeLine(){
+  if(lineIndex >= lines.length){
+    document.getElementById("nameBlink").style.display="block";
+    document.getElementById("btnWrap").style.display="block";
+    return;
+  }
+  if(charIndex < lines[lineIndex].length){
+    box.textContent += lines[lineIndex].charAt(charIndex++);
+    setTimeout(typeLine, speed);
+  }else{
+    box.textContent += "\n";
+    charIndex = 0;
+    lineIndex++;
+    setTimeout(typeLine, pause);
+  }
+}
+typeLine();
+
+/* MUSIC AUTO + TAP TOGGLE */
+const music=document.getElementById("bgMusic");
+let playing=false;
+
+window.addEventListener("load",()=>{
+  music.volume=0.7;
+  music.play().then(()=>playing=true).catch(()=>{});
+});
+
+document.addEventListener("click",(e)=>{
+  if(e.target.tagName==="BUTTON") return;
+  playing ? music.pause() : music.play();
+  playing=!playing;
+});
+
+/* HEART RAIN */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(9+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),14000);
+},1600);
+
+/* NAV */
+function endSite(){
+  window.location.href="index.html";
+}
+function goBack(){
+  window.location.href="certificate.html";
+}
+</script>
+
+</body>
+</html>

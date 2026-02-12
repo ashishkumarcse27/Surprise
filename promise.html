@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promise Day 🤞</title>
+
+<!-- ROMANTIC FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+html,body{
+  margin:0;padding:0;width:100%;height:100%;overflow:hidden;
+}
+
+/* 🌹 DARK ROMANTIC BACKGROUND */
+body{
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), transparent 40%),
+    radial-gradient(circle at 70% 20%, rgba(255,120,160,0.35), transparent 45%),
+    linear-gradient(135deg,#c31432,#240b36);
+  background-size:200% 200%;
+  animation:bgMove 18s ease infinite;
+  font-family:'Playfair Display', serif;
+  color:#ffffff;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* 🔙 BACK */
+.back{
+  position:fixed;
+  top:16px;
+  left:16px;
+  z-index:1000;
+  background:rgba(255,255,255,0.85);
+  border-radius:50%;
+  padding:10px 14px;
+  font-size:18px;
+  cursor:pointer;
+  color:#333;
+}
+
+/* CENTER */
+.main{
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+/* TITLE */
+.title{
+  font-family:'Great Vibes',cursive;
+  font-size:58px;
+  margin-bottom:10px;
+  color:#fff5f8;
+}
+
+/* SUBTITLE */
+.subtitle{
+  font-size:18px;
+  margin-bottom:30px;
+  opacity:.85;
+  font-style:italic;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  border-radius:22px;
+  padding:32px 26px;
+  max-width:720px;
+  box-shadow:0 15px 40px rgba(0,0,0,.35);
+}
+
+/* TEXT */
+.text{
+  font-size:23px;
+  line-height:1.8;
+  white-space:pre-line;
+  min-height:110px;
+  font-weight:500;
+}
+
+/* TAP */
+.tap{
+  margin-top:15px;
+  font-size:15px;
+  opacity:.7;
+}
+
+/* QUIZ */
+.quiz{
+  display:none;
+  margin-top:25px;
+}
+
+.quiz-btns{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  margin-top:20px;
+}
+
+button{
+  padding:14px 40px;
+  border-radius:40px;
+  border:none;
+  font-size:18px;
+  cursor:pointer;
+  font-family:'Playfair Display', serif;
+}
+
+.yes{
+  background:linear-gradient(135deg,#ff2f92,#b5173a);
+  color:white;
+}
+
+.no{
+  background:#ffffff;
+  color:#333;
+}
+
+/* NEXT */
+.next-btn{
+  display:none;
+  margin-top:30px;
+  padding:14px 50px;
+  border-radius:40px;
+  border:none;
+  font-size:20px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff2f92,#b5173a);
+  color:white;
+  font-family:'Playfair Display', serif;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔙 BACK -->
+<div class="back" onclick="history.back()">⬅️</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="promise.mp3" type="audio/mpeg">
+</audio>
+
+<div class="main">
+  <div id="pageTitle" class="title">Promise Day 🤞</div>
+  <div id="pageSub" class="subtitle">
+    Kuch waade shabdon se nahi,<br>
+    dil se kiye jaate hain…
+  </div>
+
+  <div class="card">
+    <div id="mainText" class="text"></div>
+    <div id="tapHint" class="tap">Tap anywhere 🤍</div>
+
+    <!-- QUIZ -->
+    <div id="quiz" class="quiz">
+      <div id="quizText" class="text">
+        Wada karo…<br>
+        tum kabhi mujhe chhodogi nahi 🤍
+      </div>
+
+      <div id="quizBtns" class="quiz-btns">
+        <button class="yes" onclick="firstYes()">YES 🤍</button>
+        <button class="no" onclick="firstNo()">NO 🙈</button>
+      </div>
+    </div>
+
+    <button id="nextBtn" class="next-btn" onclick="goNext()">
+      Pakka Wala Promise 🤞❤️
+    </button>
+  </div>
+</div>
+
+<script>
+/* 🎵 MUSIC */
+const music=document.getElementById("bgMusic");
+let started=false;
+document.addEventListener("click",()=>{
+  if(!started){
+    music.volume=0.4;
+    music.play();
+    started=true;
+  }
+},{once:true});
+
+/* PROMISE FLOW */
+const promises=[
+  "Main gussa ho jaun,\nphir bhi tumhara haath nahi chhodunga 🤍",
+  "Main busy ho jaun,\npar tum mere liye priority rahogi ❤️",
+  "Main perfect nahi hoon,\npar tumhare liye real rahunga 🤞",
+  "Tumhari har khushi me hansunga,\nhar dukh me saath khada rahunga 🤞",
+  "Main tumse promise karta hoon ki main, \ntumhe har roz thoda aur zyada pyaar karunga 🤞",
+  "Main tumhari baaton ko samajhne ki poori koshish karunga 🤞",
+  "Main tumhari khamoshi ko bhi mehsoos karna seekhunga 🤞",
+  "Main tumhare sapnon ko apna bana kar unke saath chalunga 🤞",
+  "Tum sirf meri zindagi ka hissa nahi, meri poori kahani ho ❤️",
+  "Ye sirf waada nahi,\nmera faisla hai — hamesha tum ❤️"
+];
+
+let index=0;
+let stage="promise";
+const text=document.getElementById("mainText");
+const tapHint=document.getElementById("tapHint");
+const quiz=document.getElementById("quiz");
+const quizText=document.getElementById("quizText");
+const quizBtns=document.getElementById("quizBtns");
+const nextBtn=document.getElementById("nextBtn");
+
+/* TAP HANDLER */
+document.addEventListener("click",()=>{
+  if(stage!=="promise") return;
+
+  if(index<promises.length){
+    text.innerText=promises[index];
+    index++;
+  }else{
+    stage="quiz";
+    tapHint.style.display="none";
+    text.style.display="none";
+    quiz.style.display="block";
+  }
+});
+
+/* QUIZ LOGIC */
+function firstYes(){
+  showResult(
+    "Thank you 🤍\n\n" +
+    "Ye waada sirf aaj ka nahi,\n" +
+    "har kal ka hai 🥹❤️\n\n" +
+    "Main bhi wada karta hoon…\n" +
+    "main hamesha tumhare saath rahunga 🤞"
+  );
+}
+
+function firstNo(){
+  quizText.innerText=
+    "Achha 😄\n\n" +
+    "Itni aasani se NO? 🙈\n" +
+    "Achha fir se socho… 😌";
+  quizBtns.innerHTML=
+    `<button class="yes" onclick="secondYes()">Theek hai… YES 🤍</button>`;
+}
+
+function secondYes(){
+  showResult(
+    "Haan bol diya na 😏❤️\n\n" +
+    "Ab meri funny dhamki sun lo 😌\n" +
+    "Agar mujhe chhodne ka socha bhi na…\n" +
+    "toh main roz tumhe aur zyada pyaar karunga 😘💕"
+  );
+}
+
+/* RESULT */
+function showResult(msg){
+  stage="done";
+  document.getElementById("pageTitle").style.display="none";
+  document.getElementById("pageSub").style.display="none";
+  quiz.style.display="none";
+  text.style.display="block";
+  text.innerText=msg;
+  nextBtn.style.display="inline-block";
+}
+
+/* NEXT */
+function goNext(){
+  window.location.href="hug.html";
+}
+</script>
+
+</body>
+</html>
