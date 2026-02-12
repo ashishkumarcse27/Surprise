@@ -20,7 +20,7 @@ body{
     linear-gradient(135deg,#1b0010,#3a001a,#5c0027);
   font-family:'Poppins',sans-serif;
   color:#ffd6e0;
-  overflow-y:auto; /* ✅ FIX */
+  overflow-y:auto;
 }
 
 /* BACK */
@@ -70,7 +70,7 @@ body{
 /* BOX */
 .box{
   background:linear-gradient(135deg,#2b0014,#42001f);
-  padding:38px 28px 55px; /* ✅ EXTRA BOTTOM SPACE */
+  padding:38px 28px 55px;
   border-radius:26px;
   width:90%;
   max-width:420px;
@@ -128,7 +128,7 @@ button{
 
 #certBtn{
   display:none;
-  margin-top:22px; /* ✅ CLEAR VISIBILITY */
+  margin-top:22px;
 }
 </style>
 </head>
@@ -192,9 +192,8 @@ setInterval(()=>{
 /* BLAST + VIBRATION */
 function blastEffect(){
   if("vibrate" in navigator){
-    navigator.vibrate([120,60,120,60,200]); // 📳 vibration pattern
+    navigator.vibrate([120,60,120,60,200]);
   }
-
   for(let i=0;i<12;i++){
     const b=document.createElement("div");
     b.className="blast";
@@ -206,7 +205,7 @@ function blastEffect(){
   }
 }
 
-/* CALCULATE */
+/* CALCULATE LOVE */
 function calculateLove(){
   const n1=document.getElementById("name1").value.trim().toLowerCase();
   const n2=document.getElementById("name2").value.trim().toLowerCase();
@@ -241,6 +240,11 @@ function calculateLove(){
     msgEl.innerText="Thoda aur pyaar bhar lo 😄❤️";
     certBtn.style.display="none";
   }
+
+  /* 🔥 SAVE DATA FOR CERTIFICATE (MOST IMPORTANT) */
+  localStorage.setItem("love_name1", n1);
+  localStorage.setItem("love_name2", n2);
+  localStorage.setItem("love_percent", percent);
 }
 
 /* NAV */
