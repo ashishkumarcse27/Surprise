@@ -129,16 +129,29 @@ document.addEventListener("click",(e)=>{
 /* CERT DATA */
 const n1 = localStorage.getItem("love_name1");
 const n2 = localStorage.getItem("love_name2");
-const percent = localStorage.getItem("love_percent");
+const percent = parseInt(localStorage.getItem("love_percent"), 10);
 
-if(!n1 || !n2 || percent < 80){
-  alert("Certificate allowed only for 80%+ ❤️");
-}else{
+// ❌ DIRECT OPEN YA INVALID DATA
+if(!n1 || !n2 || isNaN(percent)){
+  alert("Pehle Love Calculator complete karo ❤️");
+  window.location.href = "love-calculator.html";
+}
+
+// ❌ BELOW 80 NOT ALLOWED
+else if(percent < 80){
+  alert("Certificate sirf 80%+ ke liye hai ❤️");
+  window.location.href = "love-calculator.html";
+}
+
+// ✅ 80%+ ALLOWED
+else{
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
   document.getElementById("certNames").innerText =
     cap(n1) + " ❤️ " + cap(n2);
+
   document.getElementById("certScore").innerText =
-    percent + "% TRUE LOVE";
+    percent + "% TRUE LOVE ❤️";
 }
 
 /* NAV */
@@ -151,4 +164,5 @@ function goNext(){
 </script>
 
 </body>
+
 </html>
